@@ -14,8 +14,9 @@ export const metadata: Metadata = {
   // Brand suffix dropped — the root layout's title.template appends
   // " | Ujjain Astro" automatically, so keeping it here would double it.
   title: 'Puja Guides for NRI & Abroad Devotees',
+  // Was 167 characters; Ahrefs flags anything over 160. Now 150.
   description:
-    'Read detailed guides for Kaal Sarp Dosh Puja, Mangal Dosh Puja, Navgraha Shanti, and all puja services in Ujjain with online, remote, and NRI-friendly booking options.',
+    'Detailed guides to Kaal Sarp Dosh, Mangal Dosh, Navgraha Shanti and all puja services in Ujjain, with online, remote and NRI-friendly booking options.',
   alternates: {
     canonical: '/blog',
   },
