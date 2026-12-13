@@ -54,12 +54,12 @@ const formatInr = (amount: number): string => `Rs. ${amount.toLocaleString('en-I
 const POST_TITLES: Record<string, string> = {
   'kaal-sarp-dosh': 'Kaal Sarp Dosh Puja in Ujjain: Cost, Vidhi & Booking',
   'mangal-dosh': 'Mangal Dosh Puja at Mangalnath Ujjain: Cost & Muhurat',
-  'navgraha-shanti': 'Navgraha Shanti Puja Ujjain: All 9 Grahas, Cost & Vidhi',
+  'navgraha-shanti': 'Navgraha Shanti Puja Ujjain: 9 Grahas, Cost & Vidhi',
   'pitra-dosh': 'Pitra Dosh Puja in Ujjain: Tarpan, Pind Daan & Cost',
   'shani-dosh': 'Shani Dosh Puja in Ujjain: Sade Sati Remedy & Cost',
   'rahu-ketu-dosh': 'Rahu Ketu Dosh Puja in Ujjain: Shanti Vidhi & Cost',
   'guru-chandal-dosh': 'Guru Chandal Dosh Puja in Ujjain: Remedy, Vidhi & Cost',
-  'nadi-dosh': 'Nadi Dosh Nivaran Puja in Ujjain: Marriage Remedy & Cost',
+  'nadi-dosh': 'Nadi Dosh Puja in Ujjain: Marriage Remedy & Cost',
   'grahan-dosh': 'Grahan Dosh Puja in Ujjain: Eclipse Remedy & Cost',
   'chandra-dosh': 'Chandra Dosh Puja in Ujjain: Moon Shanti Vidhi & Cost',
   'surya-dosh': 'Surya Dosh Puja in Ujjain: Sun Shanti Vidhi & Cost',
@@ -68,7 +68,7 @@ const POST_TITLES: Record<string, string> = {
   'shrapit-dosh': 'Shrapit Dosh Puja in Ujjain: Karmic Remedy & Cost',
   'angarak-dosh': 'Angarak Dosh Puja in Ujjain: Mangal Remedy & Cost',
   'putra-dosh': 'Putra Dosh Puja in Ujjain: Santan Prapti Vidhi & Cost',
-  'online-remote-puja': 'Online Remote Puja from Ujjain: Live Video Booking Guide',
+  'online-remote-puja': 'Online Remote Puja from Ujjain: Live Video Booking',
 };
 
 /**
@@ -106,6 +106,44 @@ const POST_DATES: Record<string, { published: string; updated?: string }> = {
 const DEFAULT_PUBLISHED = '2026-07-30';
 
 /**
+ * Meta descriptions (post.excerpt doubles as <meta name="description">).
+ *
+ * Ahrefs Site Audit (10 Dec 2026) flagged descriptions over 160 characters.
+ * The shared 98-character closing sentence pushed 8 of the 17 posts past the
+ * limit. Those 8 get a hand-written description of 150–160 characters; every
+ * other post keeps the original wording, and any future post that would run
+ * long falls back to a shorter closing sentence automatically.
+ */
+const MAX_DESCRIPTION_LENGTH = 160;
+
+const POST_DESCRIPTIONS: Record<string, string> = {
+  'navgraha-shanti':
+    'Navgraha Shanti Puja in Ujjain to balance all nine planets, with live online participation. See the procedure, who should do it, cost and how to book.',
+  'mangal-dosh':
+    'Mangal Dosh Puja in Ujjain for marriage harmony, offline or as an online remote puja. See the procedure, who should do it, standard cost and how to book.',
+  'kaal-sarp-dosh':
+    'Kaal Sarp Dosh Puja in Ujjain for complete dosh nivaran, offline or online. See the complete procedure, who should do it, standard cost and how to book.',
+  'pitra-dosh':
+    "Pitra Dosh Puja in Ujjain to seek ancestors' blessings and remove ancestral obstacles. Read the procedure, who should do it, cost and online or offline booking.",
+  'online-remote-puja':
+    'Live online puja from Ujjain for devotees who cannot travel. Read the complete procedure, who should do it, standard cost and online or offline booking.',
+  'grahan-dosh':
+    'Grahan Dosh Puja in Ujjain to remove eclipse-related hurdles and negativity. Read the procedure, who should do it, standard cost and online or offline booking.',
+  'shani-dosh':
+    "Shani Dosh Puja in Ujjain to ease Saturn's delays, setbacks and hardships. Read the procedure, who should do it, standard cost and online or offline booking.",
+  'guru-chandal-dosh':
+    'Guru Chandal Dosh remedy in Ujjain for wisdom and career growth. Read the complete procedure, who should do it, standard cost and online or offline booking.',
+};
+
+const buildExcerpt = (service: Service): string => {
+  const custom = POST_DESCRIPTIONS[service.slug];
+  if (custom) return custom;
+  const full = `${service.shortDescription}. Read complete procedure, who should do it, standard cost, and online or offline booking guidance.`;
+  if (full.length <= MAX_DESCRIPTION_LENGTH) return full;
+  return `${service.shortDescription}. Procedure, who should do it, cost and online or offline booking.`;
+};
+
+/**
  * BUG 1 FIX — build the remote-participation heading without letting the
  * service title collide with the words already in the heading.
  *
@@ -129,7 +167,7 @@ const createBlogPost = (service: Service): BlogPost => {
     title:
       POST_TITLES[service.slug] ||
       `${service.title} in Ujjain: Benefits, Vidhi, Cost, and Online Booking`,
-    excerpt: `${service.shortDescription}. Read complete procedure, who should do it, standard cost, and online or offline booking guidance.`,
+    excerpt: buildExcerpt(service),
     // BUG 3 FIX — dates now exist, so Article schema and a visible byline are possible.
     publishedAt: dates.published,
     updatedAt: dates.updated || dates.published,

@@ -44,7 +44,8 @@ export const metadata: Metadata = {
     template: "%s | Ujjain Astro",
   },
   description:
-    "Book authentic Kaal Sarp Dosh Puja, Mangal Dosh Puja, Pitra Dosh Puja, Rudrabhishek, and Mahamrityunjay Jaap in Ujjain with Pandit Ashok Sharma. 15+ years, 5000+ pujas. Live video participation for NRI and overseas devotees.",
+    // Was 224 characters; Ahrefs flags anything over 160. Now 156.
+    "Kaal Sarp, Mangal and Pitra Dosh Puja, Rudrabhishek and Mahamrityunjay Jaap in Ujjain with Pandit Ashok Sharma. 15+ years, 5000+ pujas. Live video for NRIs.",
   verification: {
     google: 'cWvp5NrIyXyqrONyhiyu_KMUup2QiVmDDo5prH6BPC4',
   },
